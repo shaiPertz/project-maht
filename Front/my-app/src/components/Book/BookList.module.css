@@ -1,0 +1,140 @@
+/* BookList.module.css */
+
+.booksContainer {
+  direction: rtl;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.booksGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  justify-items: center;
+  align-items: start;
+  padding: 0;
+}
+
+/* Desktop - 3 cards per row */
+@media (min-width: 1024px) {
+  .booksGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  
+  .booksContainer {
+    padding: 32px 24px;
+  }
+}
+
+/* Large Desktop - 4 cards per row */
+@media (min-width: 1280px) {
+  .booksGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+}
+
+/* Tablet - 2 cards per row */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .booksGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .booksContainer {
+    padding: 24px 16px;
+  }
+}
+
+/* Mobile - 2 cards per row, smaller */
+@media (max-width: 767px) {
+  .booksGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    justify-items: center;
+  }
+  
+  .booksContainer {
+    padding: 16px 12px;
+  }
+}
+
+/* Very Small Mobile - 1 card per row */
+@media (max-width: 400px) {
+  .booksGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    justify-items: center;
+  }
+  
+  .booksContainer {
+    padding: 16px 8px;
+  }
+}
+
+/* Animation for grid items */
+.booksGrid > * {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.booksGrid > *:nth-child(1) { animation-delay: 0.1s; }
+.booksGrid > *:nth-child(2) { animation-delay: 0.2s; }
+.booksGrid > *:nth-child(3) { animation-delay: 0.3s; }
+.booksGrid > *:nth-child(4) { animation-delay: 0.4s; }
+.booksGrid > *:nth-child(5) { animation-delay: 0.5s; }
+.booksGrid > *:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading state */
+.booksGrid.loading {
+  opacity: 0.6;
+}
+
+.booksGrid.loading > * {
+  animation: none;
+  opacity: 0.5;
+}
+
+/* Empty state */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  color: #64748b;
+}
+
+.emptyState svg {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  color: #cbd5e1;
+}
+
+.emptyState h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #475569;
+}
+
+.emptyState p {
+  font-size: 14px;
+  margin: 0;
+  max-width: 400px;
+}

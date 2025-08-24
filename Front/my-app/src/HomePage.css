@@ -1,0 +1,131 @@
+:root{
+    --card-radius: 14px;
+    --card-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    --card-shadow-hover: 0 14px 32px rgba(0,0,0,0.12);
+    --gap: 20px;
+    --text-1: #1f2937; /* כותרות */
+    --text-2: #4b5563; /* טקסט משני */
+    --border: #eef0f2;
+    --surface: #ffffff;
+    --bg: #fafafa;
+}
+
+* { box-sizing: border-box; }
+
+.books{
+    padding: 24px;
+    background: var(--bg);
+}
+
+.books__header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.books__header h2{
+    margin: 0;
+    font-size: clamp(20px, 2.2vw, 28px);
+    color: var(--text-1);
+    font-weight: 700;
+}
+
+.books__grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: var(--gap);
+}
+
+/* ===== Card ===== */
+.book{
+    background: var(--surface);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.book:hover{
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* ===== Media (fixed 3:4) ===== */
+.book__media{
+    position: relative;
+    background: #f6f7f9;
+    border-bottom: 1px solid var(--border);
+
+    /* יחס 3:4 אוניברסלי */
+    aspect-ratio: 3 / 4;
+}
+
+/* Fallback לדפדפנים בלי aspect-ratio (אופציונלי) */
+/*
+.book__media::before{
+  content: "";
+  display: block;
+  padding-top: 133.333%;
+}
+*/
+
+.book__img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* תמונה מלאה בלי עיוות */
+}
+
+/* ===== Body ===== */
+.book__body{
+    padding: 14px 14px 16px;
+}
+
+.book__title{
+    margin: 0 0 6px 0;
+    font-size: 1.05rem;
+    color: var(--text-1);
+    line-height: 1.3;
+    font-weight: 700;
+
+    /* חיתוך לשתי שורות */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book__authors{
+    margin: 0 0 8px 0;
+    font-size: .95rem;
+    color: var(--text-2);
+
+    /* חיתוך שורה אחת */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.book__authors--muted{
+    opacity: .7;
+}
+
+.book__meta{
+    margin: 0;
+    font-size: .85rem;
+    color: #6b7280;
+    background: #f3f4f6;
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+}
+
+/* ===== קוסמטיקה רספונסיבית קלה ===== */
+@media (max-width: 560px){
+    .books{ padding: 16px; }
+    .books__grid{ gap: 14px; }
+}
